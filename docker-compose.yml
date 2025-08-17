@@ -1,0 +1,38 @@
+volumes:
+  pg_data:
+
+networks:
+  backend_network:
+
+services:
+  db:
+    image: postgres:15
+    container_name: database
+    env_file:
+      - .env
+    volumes:
+      - ./postgresdata:/var/lib/postgresql/data
+    networks:
+      - backend_network
+    ports:
+      - '5432:5432'
+    healthcheck:  
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+      interval: 5s
+      retries: 5
+      timeout: 3s
+  
+  backend:
+    build:
+      context: .
+    container_name: backend
+    networks:
+      - backend_network
+    env_file:
+      - .env
+    command: ["docker/app_dev.sh"]
+    ports:
+      - '8000:8000'
+    depends_on:
+      db:
+        condition: service_healthy 
