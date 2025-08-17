@@ -2,6 +2,7 @@ import datetime
 from jose import jwt
 from src.config import settings
 
+
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
     expire = datetime.datetime.now() + datetime.timedelta(minutes=settings.auth_jwt.ACCESS_TOKEN_EXPIRE_MINUTES)

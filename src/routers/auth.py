@@ -24,7 +24,7 @@ async def register_user(user_data: SUserRegister):
             email=user_data.email, 
             password=user_data.password
         )
-        return {"detail": "User created successfully", "user_id": user_id}
+        return {"detail": "Пользователь успешно создан!", "user_id": user_id}
     except UserAlreadyExistsException as e:
         raise HTTPException(status_code=400, detail=e.detail)
 
